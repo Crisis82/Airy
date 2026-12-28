@@ -1,0 +1,140 @@
+% !TeX program = lualatex
+% A tour of academica. Compile with: latexmk example.tex
+%
+% Options: banner={a,b}, dark, pdfa (PDF/A-2b), and the ones of `book' (e.g. oneside).
+% For a document in Italian add \usepackage[italian]{babel} after \documentclass.
+\documentclass[banner={uniud-colored}]{academica}
+
+\usepackage{lipsum}                 % dummy text, only for this example
+\addbibresource{../example.bib}
+
+% Title fields: the empty or missing ones are simply not printed.
+\title{A Gentle Guide to Airy}
+\author{Ada Lovelace}
+\overtitle{Master's Degree in Computer Science}
+\subtitle{Light, pastel and calm documents}
+\supervisor{Prof.\ Alan Turing}
+\cosupervisor{Prof.\ Grace Hopper, Prof.\ Emmy Noether}
+\institutecontacts{\uniudcontacts}
+\authorcontacts{%
+  Ada Lovelace\\
+  \href{mailto:ada@example.com}{ada@example.com}\\
+  \url{https://example.com}}
+\rights{\commonrights}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+
+\begin{dedication}
+  To everyone who prefers quiet pages.
+\end{dedication}
+
+\acknowledgements
+Thanks to the authors of the Thud template, which inspired this one.
+
+\abstract
+This document shows what the \texttt{academica} class looks like: parts,
+chapters, coloured boxes, figures, tables, code and references.
+\keywords{LaTeX \and templates \and typography}
+
+\tableofcontents
+
+\mainmatter
+
+\part{Getting started}
+
+\chapter{Text and math}
+
+Text is set in a light font, with \textsb{semibold}, \textsi{semibold
+italic}, \textbf{bold}, \textit{italic}, \textsc{small caps} and
+\texttt{monospace}. Quotes adapt to the language: \quoted{like this}.
+Citations look like this~\cite{knuth1984,example2021}.
+
+\lipsum[1]
+
+\section{Formulas}
+
+Formulas use the same light letters as the text. Let
+$f\colon \FF_q^n \to \FF_q$, $\vars{x}{1}{n}$ and
+$\abs{\frac{1}{n}} \le \e$. Then
+\[
+  \sum_{i=1}^{n} \frac{\partial f}{\partial x_i}(x)
+  = \int_0^\infty e^{-\lambda t}\sqrt{\D + \s^2}\,dt ,
+  \qquad
+  \set*{(a,b)\in\ZZ^2 \mid a \xor b = 0} \neq \emptyset .
+\]
+
+\subsection{A smaller step}
+\lipsum[2]
+
+\chapter{Boxes}
+
+\begin{definition}[Calm document]\label{def:calm}
+  A document is \emph{calm} when it is light, readable and gentle on the eyes.
+\end{definition}
+
+\begin{theorem}
+  Every document set with \texttt{academica} is calm (see
+  \autoref{def:calm}).
+\end{theorem}
+
+\begin{proof*}
+  By inspection of this page.
+\end{proof*}
+
+\begin{example}
+  Boxes can be split across pages. New ones are one line away:
+  \begin{center}\verb|\airynewbox{claim}{Claim}{orange}|\end{center}
+\end{example}
+
+\begin{remark}
+  Remarks and notes are never numbered.
+\end{remark}
+
+\part{Going further}
+
+\chapter{Figures, tables and code}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \foreach \c [count=\i] in {lilla,blue,cyan,green,yellow,orange,pink,magenta}
+      \fill[\c, rounded corners=4pt] (\i*1.2,0) rectangle ++(1,1);
+  \end{tikzpicture}
+  \caption{A few colours of the Airy palette.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lcr}
+    \toprule
+    Class     & Based on & Purpose  \\
+    \midrule
+    academica & book     & theses, notes \\
+    presenta  & beamer   & slides   \\
+    curricula & article  & CV       \\
+    \bottomrule
+  \end{tabular}
+  \caption{The Airy classes.}
+\end{table}
+
+\begin{lstlisting}[caption={A tiny function.}]
+def square(x):
+    # returns $\gm{x^2}$
+    return x * x
+\end{lstlisting}
+
+\lipsum[3]
+
+\appendix
+
+\chapter{Extra material}
+\lipsum[4]
+
+\backmatter
+
+\references
+
+\end{document}

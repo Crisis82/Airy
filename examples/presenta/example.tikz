@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+
+  \draw[rounded corners,thick,accentmedium,fill=accentlight!40!airybg] (-2,0.4) rectangle (2,-0.4) node[midway,text=airyfg] {A blocked text};
+
+\end{tikzpicture}

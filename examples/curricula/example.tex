@@ -1,0 +1,96 @@
+% !TeX program = lualatex
+% A CV made with curricula, for a fictional person. Compile with: latexmk example.tex
+%
+% Options: public (hides the links with a star, e.g. phone*), dark,
+% ats (plainer, for the automatic parsers of job portals).
+% For a CV in Italian add \usepackage[italian]{babel} after \documentclass.
+\documentclass{curricula}
+
+% Publications (optional): your .bib file, then \nocite the entries below
+\addbibresource{../example.bib}
+
+\begin{document}
+
+\cvheader{
+  first    = Mario,
+  last     = Rossi,
+  tagline  = {Software engineer},
+  location = {Milan, Italy},
+  photo    = avatar.png,
+  keywords = {software engineering, Python, Java, web services},
+  % links, shown in this order; a star marks a private one,
+  % hidden by the `public' option (e.g. for the copy on your website)
+  email    = mario@example.com,
+  email*   = mario.rossi@example.com,   % replaces the public one
+  phone*   = +39 000 000 0000,
+  web      = example.com,
+  github   = mario-rossi,
+  linkedin = mario-rossi,
+}
+
+\begin{cvsection}{Summary}
+  Software engineer with three years of experience building web services in
+  Python and Java. I care about readable code, good tests and clear
+  documentation.
+\end{cvsection}
+
+\begin{cvsection}{Education}
+  \cvedu{
+    degree      = {M.Sc.\ Computer Engineering},
+    school      = {University of Bologna},
+    dates       = {2020 -- 2022},
+    grade       = {110/110},
+    thesis      = {Caching Strategies for Distributed Web Services},
+    thesis-url  = example.com/thesis.pdf,
+    supervisors = {Prof.\ Grace Hopper},
+    note        = {Erasmus+ exchange in Lisbon, Sep 2021 -- Feb 2022},
+  }
+  \cvedu{
+    degree = {B.Sc.\ Computer Engineering},
+    school = {University of Bologna},
+    dates  = {2017 -- 2020},
+    grade  = {104/110},
+  }
+\end{cvsection}
+
+\begin{cvsection}{Experience}
+  \begin{cventry}{role=Software Engineer, org=Example Corp, place={Milan, Italy},
+                  dates={Mar 2023 -- present}}
+    \begin{itemize}
+      \item Built and maintained the REST APIs of the booking platform.
+      \item Cut the time of the test suite from 20 to 6 minutes by running the tests in parallel.
+    \end{itemize}
+  \end{cventry}
+  \begin{cventry}{role=Junior Developer, org=Example Studio, place={Bologna, Italy},
+                  dates={Sep 2022 -- Feb 2023}}
+    Wrote internal tools in Python for the data team.
+  \end{cventry}
+\end{cvsection}
+
+\begin{cvsection}{Projects}
+  \begin{cvproject}{name=Task Board, url=github.com/mario-rossi/task-board,
+                    tags={Python, Flask}}
+    A small web app to plan the tasks of a team, with a REST API and tests.
+  \end{cvproject}
+  \begin{cvproject}{name=Weather CLI, url=github.com/mario-rossi/weather-cli,
+                    tags={Go}}
+    A command-line tool that shows the weather forecast in the terminal.
+  \end{cvproject}
+\end{cvsection}
+
+\begin{cvsection}{Skills}
+  \cvskill{Programming}{Python, Java, JavaScript, SQL}
+  \cvskill{Tools}{Git, Docker, PostgreSQL, Linux}
+  \cvskill{Soft skills}{Teamwork, problem solving, clear writing}
+\end{cvsection}
+
+\begin{cvsection}{Languages}
+  \cvlang{Italian}{Native}\dsep
+  \cvlang[example.com/cert.pdf]{English}{C1}\dsep
+  \cvlang{Spanish}{B1}
+\end{cvsection}
+
+\nocite{example2021,example2023}
+\cvpublications
+
+\end{document}

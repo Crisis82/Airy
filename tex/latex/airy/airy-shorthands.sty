@@ -1,0 +1,80 @@
+%% airy-shorthands.sty - short commands for text and maths, loaded by
+%% academica and presenta.
+%% Copyright 2026 Filippo Merlo. https://github.com/Crisis82/airy
+%% Released under the LaTeX Project Public License 1.3c.
+%%
+%% \newcommand stops with an error if a name is already taken, so a clash
+%% with another package is never silent.
+\NeedsTeXFormat{LaTeX2e}[2022-11-01]
+\ProvidesPackage{airy-shorthands}[2026/12/16 v0.9.0 Airy shorthands]
+
+\RequirePackage{mathtools,xspace,csquotes}
+
+% Text; \@ keeps the space after the last period a normal one, not the
+% wider space that follows the end of a sentence
+\newcommand\ie{i.e.\@\xspace}
+\newcommand\eg{e.g.\@\xspace}
+\newcommand\wrt{w.r.t.\@\xspace}
+\newcommand\wlogt{w.l.o.g.\@\xspace}
+\newcommand\Wlogt{W.l.o.g.\@\xspace}
+\newcommand\quoted[1]{\enquote{#1}}   % quotes that follow the language
+
+% Words inside formulas
+\newcommand\ifft{\text{ iff }}
+\newcommand\ift{\text{if }}
+\newcommand\andt{\text{ and }}
+\newcommand\ort{\text{ or }}
+\newcommand\fort{\text{ for }}
+\newcommand\true{\textsc{true}\xspace}
+\newcommand\false{\textsc{false}\xspace}
+
+% Delimiters:  \set{x}  fixed size,  \set[\big]{x}  chosen size,
+%              \set*{x}  grows with the content.
+% \abs always grows, so it takes no star.
+\DeclarePairedDelimiter\airy@abs{\lvert}{\rvert}
+\NewDocumentCommand\abs{o m}{\IfNoValueTF{#1}{\airy@abs*{#2}}{\airy@abs[#1]{#2}}}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+\DeclarePairedDelimiterX\set[1]{\{}{\}}{\,#1\,}
+\DeclarePairedDelimiterX\tuple[1]{(}{)}{\,#1\,}
+\DeclarePairedDelimiterX\tuplev[1]{\langle}{\rangle}{\,#1\,}
+\newcommand\bigset[1]{\set[\big]{#1}}
+\newcommand\Bigset[1]{\set[\Big]{#1}}
+\newcommand\bigtuple[1]{\tuple[\big]{#1}}
+\newcommand\Bigtuple[1]{\tuple[\Big]{#1}}
+
+\newcommand\vars[3]{{#1}_{#2},\ldots,{#1}_{#3}}   % \vars{x}{1}{n}: x_1, ..., x_n
+\newcommand\xor{\oplus}
+
+% Greek letters. \a \b \d \t \u \S \O are not defined: LaTeX uses them for
+% accents and letters, also in bibliography names. The same holds for \L and
+% \P below, and for \st, the strike-through of `soul'.
+\newcommand\e{\varepsilon}
+\newcommand\s{\sigma}
+\newcommand\p{\varphi}
+\newcommand\w{\omega}
+\newcommand\y{\gamma}
+\newcommand\D{\Delta}
+
+% Calligraphic letters
+\newcommand\A{\mathcal{A}}
+\newcommand\B{\mathcal{B}}
+\newcommand\C{\mathcal{C}}
+\newcommand\F{\mathcal{F}}
+\newcommand\G{\mathcal{G}}
+\newcommand\J{\mathcal{J}}
+\newcommand\N{\mathcal{N}}
+\newcommand\T{\mathcal{T}}
+\newcommand\V{\mathcal{V}}
+\newcommand\W{\mathcal{W}}
+
+% Number sets
+\newcommand\CC{\mathbb{C}}
+\newcommand\NN{\mathbb{N}}
+\newcommand\RR{\mathbb{R}}
+\newcommand\QQ{\mathbb{Q}}
+\newcommand\FF{\mathbb{F}}
+\newcommand\KK{\mathbb{K}}
+\newcommand\VV{\mathbb{V}}
+\newcommand\ZZ{\mathbb{Z}}
+
+\endinput

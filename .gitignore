@@ -1,0 +1,37 @@
+# Files LaTeX, latexmk and biber leave next to a document
+*.aux
+*.bbl
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lol
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*-luamml-mathml.html
+
+# The PDFs of the examples; the banners are part of Airy and stay
+*.pdf
+!banners/airy-banner-*.pdf
+
+# Personal documents kept next to the examples, such as a real CV
+private/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.auctex-auto/
+*.swp
+*~
+.DS_Store
+Thumbs.db

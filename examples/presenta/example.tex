@@ -1,0 +1,86 @@
+% !TeX program = lualatex
+% A tour of presenta. Compile with: latexmk example.tex
+%
+% Options: banner={a,b}, dark, and the ones of `beamer' (e.g. handout).
+% For slides in Italian add \usepackage[italian]{babel} after \documentclass.
+\documentclass[banner={uniud-colored}]{presenta}
+
+\addbibresource{../example.bib}
+
+\title{A Gentle Guide to Airy}
+\subtitle{Light, pastel and calm slides}
+\author{Ada Lovelace}
+% optional fields: leave them out and they disappear
+\overtitle{Master's Degree in Computer Science}
+\supervisor{Prof.\ Alan Turing}
+\cosupervisor{Prof.\ Grace Hopper, Prof.\ Emmy Noether}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Text}
+
+\begin{frame}{A frame title}{with a subtitle}
+  Text styles:
+  \begin{itemize}
+    \item regular, \textit{italic} and \emph{emphasized};
+    \item \textsb{semibold} and \textsi{semibold italic};
+    \item \textbf{bold} and \textbi{bold italic};
+    \item \texttt{monospace} for code.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[right]{Right title}
+  A \textit{right-aligned} title, with overlays:
+  \begin{enumerate}
+    \item first item;
+    \pause
+    \item second item;
+    \pause
+    \item last item.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \begin{columns}[T]
+    \begin{column}{0.42\paperwidth}
+      \justifying
+      A frame without a title, in two columns, with a
+      citation~\cite{example2021}.
+    \end{column}
+    \begin{column}{0.42\paperwidth}
+      \justifying
+      All this text is justified\footnote{A simple footnote.}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Figures and math}
+
+\begin{frame}{A figure}
+  \begin{figure}
+    \input{example.tikz}
+    \caption{A small \texttt{tikz} drawing.}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Math}
+  Formulas use the same light letters as the text:
+  $f\colon \FF_p^2 \to \FF_p^2$ with
+  \[
+    S_i(x_i) = \tuple*{x_{i-1} + \frac{x_{i-2}^2}{\s} + \y_i}.
+  \]
+  \begin{definition*}[A calm slide]
+    A slide is calm when it says one thing, gently.
+  \end{definition*}
+\end{frame}
+
+\standout{One idea per slide :)}
+
+\references
+
+\end{document}

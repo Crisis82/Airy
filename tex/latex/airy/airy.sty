@@ -1,0 +1,426 @@
+%% airy.sty - what academica, presenta and curricula have in common:
+%% colours, fonts, packages, coloured boxes, title-page fields, translations
+%% and bibliography.
+%% Copyright 2026 Filippo Merlo. https://github.com/Crisis82/airy
+%% Released under the LaTeX Project Public License 1.3c.
+%%
+%% Loaded by the classes, not by documents. Option (set through the class):
+%%   dark   light text on a dark page
+\NeedsTeXFormat{LaTeX2e}[2022-11-01]
+\ProvidesPackage{airy}[2026/12/16 v0.9.0 Airy common code]
+
+\newif\ifairydark
+\DeclareKeys[airy]{
+  dark.if = airydark,
+}
+\ProcessKeyOptions[airy]
+
+% With \DocumentMetadata (PDF/A, tagging) the PDF records the language of
+% the text, taken from babel.
+\IfDocumentMetadataTF
+  {\AddToHook{begindocument}{\DocumentMetadata{lang=\BCPdata{main.language}}}}{}
+
+%=============================================================================
+% Colours
+%=============================================================================
+% xcolor is already loaded by beamer; the `table' option is for \rowcolor.
+\RequirePackage[table]{xcolor}
+
+\ifairydark
+  \definecolor{airybg}      {HTML}{1C1C1C}   % page
+  \definecolor{airyfg}      {HTML}{F5F5F5}   % text
+  \definecolor{lilla}       {HTML}{B4B5EE}
+  \definecolor{blue}        {HTML}{98CEF3}
+  \definecolor{cyan}        {HTML}{ADE2FA}
+  \definecolor{green}       {HTML}{6FE3B8}
+  \definecolor{yellow}      {HTML}{FAE3B0}
+  \definecolor{orange}      {HTML}{F4A596}
+  \definecolor{pink}        {HTML}{F7ABDC}
+  \definecolor{magenta}     {HTML}{F38FD7}
+  \definecolor{red}         {HTML}{F2849E}
+  \definecolor{redlight}    {HTML}{F29AAE}
+  \definecolor{deepsea}     {HTML}{7A9CF0}
+  \definecolor{graylight}   {HTML}{808080}
+  \definecolor{graymid}     {HTML}{9A9A9A}
+  \definecolor{graydark}    {HTML}{C8C8C8}
+  \definecolor{accentlight} {HTML}{3E3C6C}
+  \definecolor{accent}      {HTML}{8789E4}
+  \definecolor{accentmedium}{HTML}{A9AAF0}
+  \definecolor{accentdark}  {HTML}{C9CAF7}
+\else
+  \definecolor{airybg}      {HTML}{FFFFFF}
+  \definecolor{airyfg}      {HTML}{000000}
+  \definecolor{lilla}       {HTML}{B4B5EE}
+  \definecolor{blue}        {HTML}{98CEF3}
+  \definecolor{cyan}        {HTML}{ADE2FA}
+  \definecolor{green}       {HTML}{3FDAA4}
+  \definecolor{yellow}      {HTML}{FAE3B0}
+  \definecolor{orange}      {HTML}{F09483}
+  \definecolor{pink}        {HTML}{F7ABDC}
+  \definecolor{magenta}     {HTML}{F077CE}
+  \definecolor{red}         {HTML}{E95678}
+  \definecolor{redlight}    {HTML}{F29AAE}
+  \definecolor{deepsea}     {HTML}{123499}
+  \definecolor{graylight}   {HTML}{BFBFBF}
+  \definecolor{graymid}     {HTML}{9F9F9F}
+  \definecolor{graydark}    {HTML}{525252}
+  \definecolor{accentlight} {HTML}{B4B5EE}
+  \definecolor{accent}      {HTML}{8789E4}
+  \definecolor{accentmedium}{HTML}{4B4DD6}
+  \definecolor{accentdark}  {HTML}{0F12C9}
+\fi
+
+% The page and the text take the theme colours (presenta does it through beamer).
+% Floats and boxes restart from the default colour, so it becomes airyfg too.
+\ifairydark
+  \AtBeginDocument{\pagecolor{airybg}\color{airyfg}\let\default@color\current@color}
+\fi
+
+%=============================================================================
+% Fonts
+%=============================================================================
+% Text and maths in Piuma (https://ctan.org/pkg/piuma), which is installed
+% separately. Without it the document still compiles, in Latin Modern.
+% mathtools must come before unicode-math.
+\RequirePackage{mathtools}
+\newif\ifairypiuma
+\IfFileExists{piuma.sty}{\airypiumatrue}{}
+\ifairypiuma
+  \RequirePackage{piuma}   % text in Piuma ExtraLight, maths in Piuma Math
+  % Semibold: Piuma Light, between the ExtraLight text and the Medium bold.
+  \newfontfamily\airysemibold{Piuma}[
+    Extension      = .otf,
+    UprightFont    = *-Light,
+    ItalicFont     = *-LightItalic,
+    BoldFont       = *-SemiBold,
+    BoldItalicFont = *-SemiBoldItalic,
+  ]
+\else
+  \PackageWarningNoLine{airy}{Piuma not found, using Latin Modern.
+    Install it from https://ctan.org/pkg/piuma}
+  \RequirePackage{fontspec}
+  \RequirePackage{unicode-math}
+  \let\airysemibold\bfseries
+\fi
+\NewDocumentCommand\textsb{m}{{\airysemibold #1}}
+\NewDocumentCommand\textsi{m}{{\airysemibold\itshape #1}}
+\NewDocumentCommand\textbi{m}{\textbf{\textit{#1}}}
+
+% Code: Google Sans Code Light if installed or next to the document,
+% otherwise IBM Plex Mono Light (part of TeX Live).
+\IfFontExistsTF{GoogleSansCode[MONO,wght].ttf}{
+  \setmonofont{GoogleSansCode[MONO,wght].ttf}[
+    Scale              = MatchLowercase,
+    UprightFeatures    = {RawFeature={axis={wght=300}}},
+    BoldFont           = {GoogleSansCode[MONO,wght].ttf},
+    BoldFeatures       = {RawFeature={axis={wght=500}}},
+    ItalicFont         = {GoogleSansCode-Italic[MONO,wght].ttf},
+    ItalicFeatures     = {RawFeature={axis={wght=300}}},
+    BoldItalicFont     = {GoogleSansCode-Italic[MONO,wght].ttf},
+    BoldItalicFeatures = {RawFeature={axis={wght=500}}},
+  ]
+}{
+  \PackageWarningNoLine{airy}{Google Sans Code not found, using IBM Plex Mono}
+  \setmonofont{IBMPlexMono}[
+    Extension      = .otf,
+    Scale          = MatchLowercase,
+    UprightFont    = *-Light,
+    ItalicFont     = *-LightItalic,
+    BoldFont       = *-Medium,
+    BoldItalicFont = *-MediumItalic,
+  ]
+}
+
+% \emergencystretch lets LaTeX use looser lines when it finds no other break.
+\setlength{\emergencystretch}{3em}
+
+%=============================================================================
+% Packages
+%=============================================================================
+\RequirePackage{csquotes}                 % quotes that follow the language
+\RequirePackage{graphicx}
+\RequirePackage{float}                    % [H] placement
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta,shapes.geometric,shapes.misc,matrix}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{siunitx}
+\RequirePackage{booktabs,multirow,tabularx}
+\RequirePackage{cancel}
+\RequirePackage{listings}
+\RequirePackage{adjustbox}
+\RequirePackage{xspace}
+\RequirePackage{xurl}                     % line breaks inside URLs
+
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = .,              % internal links keep the colour of the text
+  citecolor  = accentmedium,
+  urlcolor   = accentmedium,
+  pdfdisplaydoctitle = true,   % the window shows the title, not the file name
+}
+
+\captionsetup{width=0.7\textwidth, justification=justified}
+
+\lstset{
+  language         = Python,
+  basicstyle       = \linespread{0.8}\ttfamily,
+  keywordstyle     = \color{accent}\bfseries,
+  commentstyle     = \color{graymid}\itshape,
+  showstringspaces = false,
+  mathescape       = true,
+}
+\NewDocumentCommand\gm{m}{{\color{graymid}#1}}   % grey maths in code comments
+% With \DocumentMetadata, LaTeX reads every $...$ ahead to tag it, which fails on
+% the $ of mathescape in listings; \MathCollectFalse turns that off there.
+\AddToHook{env/lstlisting/begin}{\MathCollectFalse}
+
+%=============================================================================
+% Language and translations
+%=============================================================================
+% The document chooses the language with \usepackage[italian]{babel};
+% without it the document is in English.
+\AddToHook{begindocument/before}{%
+  \@ifpackageloaded{babel}{}{\RequirePackage[english]{babel}}%
+  \@ifundefined{captionsitalian}{}{\addto\captionsitalian{\airyitalian}}%
+  \@ifundefined{captionsngerman}{}{\addto\captionsngerman{\airygerman}}%
+  \@ifundefined{captionsgerman}{}{\addto\captionsgerman{\airygerman}}%
+}
+
+% English is also the default.
+\newcommand\airyenglish{%
+  \def\authorname{Author}%
+  \def\authorsname{Authors}%
+  \def\supervisorname{Supervisor}%
+  \def\supervisorsname{Supervisors}%
+  \def\cosupervisorname{Co-Supervisor}%
+  \def\cosupervisorsname{Co-Supervisors}%
+  \def\tutorname{Tutor}%
+  \def\tutorsname{Tutors}%
+  \def\institutecontactsname{Institute Contacts}%
+  \def\authorcontactsname{Author Contacts}%
+  \def\acknowledgementsname{Acknowledgements}%
+  \def\summaryname{Summary}%
+  \def\keywordsname{Keywords}%
+  \def\lstlistlistingname{List of Listings}%
+  \def\lstlistingname{Listing}%
+  \def\gradename{final grade}%   lowercase: it follows a comma
+  \def\thesisname{Thesis}%
+  \def\coursesname{Relevant coursework}%
+  \def\certificatename{certificate}%
+  \def\publicationsname{Publications}%
+  \def\rightstext{This work is shared under the Creative Commons
+    Attribution-NonCommercial-ShareAlike 4.0 International License.}%
+  \def\gdprtext{I authorise the processing of my personal data in accordance
+    with Regulation (EU) 2016/679 (GDPR).}%
+}
+\newcommand\airyitalian{%
+  \def\authorname{Autore}%
+  \def\authorsname{Autori}%
+  \def\supervisorname{Relatore}%
+  \def\supervisorsname{Relatori}%
+  \def\cosupervisorname{Correlatore}%
+  \def\cosupervisorsname{Correlatori}%
+  \def\tutorname{Tutor}%
+  \def\tutorsname{Tutor}%
+  \def\institutecontactsname{Contatti dell'istituto}%
+  \def\authorcontactsname{Contatti dell'autore}%
+  \def\acknowledgementsname{Ringraziamenti}%
+  \def\summaryname{Riassunto}%
+  \def\keywordsname{Parole chiave}%
+  \def\lstlistlistingname{Elenco dei listati}%
+  \def\lstlistingname{Listato}%
+  \def\gradename{voto finale}%
+  \def\thesisname{Tesi}%
+  \def\coursesname{Corsi rilevanti}%
+  \def\certificatename{certificato}%
+  \def\publicationsname{Pubblicazioni}%
+  \def\rightstext{Quest'opera \`e distribuita con Licenza Creative Commons
+    Attribuzione - Non commerciale - Condividi allo stesso modo 4.0 Internazionale.}%
+  \def\gdprtext{Autorizzo il trattamento dei miei dati personali ai sensi del
+    Regolamento (UE) 2016/679 (GDPR) e del D.Lgs.\ 196/2003.}%
+}
+\newcommand\airygerman{%
+  \def\authorname{Autor}%
+  \def\authorsname{Autoren}%
+  \def\supervisorname{Betreuer}%
+  \def\supervisorsname{Betreuer}%
+  \def\cosupervisorname{Zweitbetreuer}%
+  \def\cosupervisorsname{Zweitbetreuer}%
+  \def\tutorname{Tutor}%
+  \def\tutorsname{Tutoren}%
+  \def\institutecontactsname{Kontakt des Instituts}%
+  \def\authorcontactsname{Kontakt des Autors}%
+  \def\acknowledgementsname{Danksagung}%
+  \def\summaryname{Zusammenfassung}%
+  \def\keywordsname{Schl\"usselw\"orter}%
+  \def\lstlistlistingname{Quelltextverzeichnis}%
+  \def\lstlistingname{Quelltext}%
+  \def\gradename{Abschlussnote}%
+  \def\thesisname{Abschlussarbeit}%
+  \def\coursesname{Relevante Kurse}%
+  \def\certificatename{Zertifikat}%
+  \def\publicationsname{Publikationen}%
+  \def\rightstext{Dieses Werk ist lizenziert unter einer Creative Commons
+    Namensnennung - Nicht-kommerziell - Weitergabe unter gleichen Bedingungen
+    4.0 International Lizenz.}%
+  \def\gdprtext{Ich willige in die Verarbeitung meiner personenbezogenen Daten
+    gem\"a\ss{} der Verordnung (EU) 2016/679 (DSGVO) ein.}%
+}
+\airyenglish
+
+%=============================================================================
+% Bibliography
+%=============================================================================
+% Numeric references, in the order they are cited. A title is always quoted.
+\RequirePackage[backend=biber, style=numeric, sorting=none,
+  maxbibnames=99, doi=true, eprint=true]{biblatex}
+\DeclareFieldFormat{title}{\mkbibquote{#1}}
+
+%=============================================================================
+% Coloured boxes
+%=============================================================================
+% \begin{theorem}[name] ... \end{theorem}    numbered, can be \label'ed
+% \begin{theorem*}[name] ... \end{theorem*}  not numbered
+%
+% The background is the box colour mixed with the page; on a white page the
+% frame and the title are darker than the colour, on a dark page they are the
+% colour itself.
+\ifairydark
+  \tcbset{airy colours/.style={colback=#1!22!airybg, colframe=#1, coltitle=#1}}
+\else
+  \tcbset{airy colours/.style={colback=#1!30!airybg, colframe=#1!160, coltitle=#1!240}}
+\fi
+
+% \begin{airybox}{<title>}{<optional name>}{<colour>}
+\newtcolorbox{airybox}[3]{
+  enhanced, breakable,
+  airy colours = {#3},
+  coltext      = airyfg,
+  colbacktitle = airybg,
+  arc = 4mm, boxrule = 2pt,
+  attach boxed title to top left = {xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style = {size=small, arc=2mm},
+  title = {\textbf{#1}\if\relax\detokenize{#2}\relax\else: \emph{#2}\fi},
+}
+
+% Footnotes inside a minipage, and so inside a box, are marked with symbols.
+\renewcommand{\thempfootnote}{\fnsymbol{mpfootnote}}
+
+% \airynewbox{<env>}{<Title>}{<colour>}   numbered <env> and unnumbered <env>*
+% \airynewbox*{<env>}{<Title>}{<colour>}  only an unnumbered <env>
+% Declare (not New) because beamer already has definition, proof, example...
+\NewDocumentCommand\airynewbox{s m m m}{%
+  \IfBooleanTF{#1}{%
+    \DeclareDocumentEnvironment{#2}{O{}}{\begin{airybox}{#3}{##1}{#4}}{\end{airybox}}%
+  }{%
+    % beamer defines \thelemma and the like on its theorem counter: each box
+    % gets its own counter instead
+    \@ifundefined{c@#2}{%
+      \expandafter\let\csname the#2\endcsname\relax
+      \newcounter{#2}}{}%
+    \expandafter\def\csname #2autorefname\endcsname{#3}%
+    \DeclareDocumentEnvironment{#2}{O{}}
+      {\refstepcounter{#2}\def\@currentlabelname{##1}%
+       \begin{airybox}{#3~\csname the#2\endcsname}{##1}{#4}}
+      {\end{airybox}}%
+    \DeclareDocumentEnvironment{#2*}{O{}}{\begin{airybox}{#3}{##1}{#4}}{\end{airybox}}%
+  }%
+}
+
+\airynewbox{definition} {Definition} {lilla}
+\airynewbox{theorem}    {Theorem}    {blue}
+\airynewbox{postulate}  {Postulate}  {blue}
+\airynewbox{lemma}      {Lemma}      {deepsea}
+\airynewbox{proposition}{Proposition}{deepsea}
+\airynewbox{corollary}  {Corollary}  {deepsea}
+\airynewbox{proof}      {Proof}      {pink}
+\airynewbox{example}    {Example}    {graylight}
+\airynewbox{exercise}   {Exercise}   {graylight}
+\airynewbox{question}   {Question}   {graylight}
+\airynewbox*{remark}    {Remark}     {redlight}
+\airynewbox*{note}      {Note}       {redlight}
+
+%=============================================================================
+% Title-page fields
+%=============================================================================
+% Each field is set with a command (\supervisor{Prof. A}) and stored in
+% \airy@<field>. A field left empty is not printed.
+\newcommand\overtitle[1]{\def\airy@overtitle{#1}}         \def\airy@overtitle{}
+\providecommand\subtitle[1]{\def\airy@subtitle{#1}}       \def\airy@subtitle{}
+\newcommand\supervisor[1]{\def\airy@supervisor{#1}}       \def\airy@supervisor{}
+\newcommand\cosupervisor[1]{\def\airy@cosupervisor{#1}}   \def\airy@cosupervisor{}
+\newcommand\tutor[1]{\def\airy@tutor{#1}}                 \def\airy@tutor{}
+\newcommand\institutecontacts[1]{\def\airy@institutecontacts{#1}}
+\def\airy@institutecontacts{}
+\newcommand\authorcontacts[1]{\def\airy@authorcontacts{#1}}
+\def\airy@authorcontacts{}
+\newcommand\rights[1]{\def\airy@rights{#1}}               \def\airy@rights{}
+
+\newcommand\airyfieldlabel[1]{\textcolor{accentdark}{\textsc{#1}}}
+\newlength\airyfieldskip
+\setlength\airyfieldskip{2em}
+
+% \airyfield{<label>}{<value>}: label and value, nothing if the value is empty
+\newcommand\airyfield[2]{%
+  \if\relax\detokenize\expandafter{#2}\relax\else
+    \airyfieldlabel{#1}\\
+    \textit{#2}\par
+    \vskip\airyfieldskip
+  \fi}
+
+% \airypeople{<label>}{<plural label>}{<names, separated by commas>}:
+% one name per line, plural label when there is more than one name
+\newcount\airy@count
+\newcommand\airypeople[3]{%
+  \if\relax\detokenize\expandafter{#3}\relax\else
+    \airy@count=0
+    \@for\airy@name:=#3\do{\advance\airy@count by 1}%
+    \airyfieldlabel{\ifnum\airy@count>1 #2\else #1\fi}\\
+    \@for\airy@name:=#3\do{\textit{\ignorespaces\airy@name}\par}%
+    \vskip\airyfieldskip
+  \fi}
+
+% supervisors, co-supervisors and tutors, each group with its label
+\newcommand\airysupervisors{%
+  \airypeople{\supervisorname}{\supervisorsname}{\airy@supervisor}%
+  \airypeople{\cosupervisorname}{\cosupervisorsname}{\airy@cosupervisor}%
+  \airypeople{\tutorname}{\tutorsname}{\airy@tutor}}
+
+% Ready-made values
+\newcommand\uniudcontacts{%
+  Universit\`a degli Studi di Udine:
+  Dipartimento di Scienze Matematiche, Informatiche e Fisiche\\
+  Via delle Scienze, 206, 33100 Udine (IT)\\
+  +39 0432 558400\\
+  \href{mailto:info.dmif@uniud.it}{info.dmif@uniud.it}\\
+  \url{https://www.dmif.uniud.it/}}
+\newcommand\commonrights{\textcopyright\ \the\year\ \@author\\ \rightstext}
+
+%=============================================================================
+% Banners
+%=============================================================================
+% \airybanner[<graphicx options>]{<name>} prints airy-banner-<name>.pdf
+% (airy-banner-<name>-dark.pdf on a dark page), or <name>.pdf if the file is
+% next to the document.
+\NewDocumentCommand\airybanner{O{} m}{%
+  \ifairydark
+    \IfFileExists{airy-banner-#2-dark.pdf}
+      {\includegraphics[#1]{airy-banner-#2-dark.pdf}}
+      {\airy@banner[#1]{#2}}%
+  \else
+    \airy@banner[#1]{#2}%
+  \fi}
+\NewDocumentCommand\airy@banner{O{} m}{%
+  \IfFileExists{airy-banner-#2.pdf}
+    {\includegraphics[#1]{airy-banner-#2.pdf}}
+    {\IfFileExists{#2.pdf}
+      {\includegraphics[#1]{#2.pdf}}
+      {\PackageWarning{airy}{Banner `#2' not found}}}}
+
+\endinput
