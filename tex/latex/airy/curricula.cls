@@ -22,7 +22,7 @@
 %%   \cvlang[certificate url]{Language}{Level}
 %%   \cvpublications[Title]   the entries cited with \nocite, newest first
 \NeedsTeXFormat{LaTeX2e}[2022-11-01]
-\ProvidesClass{curricula}[2026/12/16 v0.9.0 Airy class for CVs]
+\ProvidesClass{curricula}[2026/12/28 v0.9.0 Airy class for CVs]
 
 \newif\ifcv@public
 \newif\ifcv@ats

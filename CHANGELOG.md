@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0 (not released yet)
+## 0.9.0 (2026/12/28)
 
 First version of Airy as one bundle.
 

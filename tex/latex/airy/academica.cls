@@ -9,7 +9,7 @@
 %%   pdfa           PDF/A-2b, the format universities ask for to archive a thesis
 %% Any other option goes to `book', e.g. oneside.
 \NeedsTeXFormat{LaTeX2e}[2022-11-01]
-\ProvidesClass{academica}[2026/12/16 v0.9.0 Airy class for theses and notes]
+\ProvidesClass{academica}[2026/12/28 v0.9.0 Airy class for theses and notes]
 
 \def\academica@banners{}
 \newif\ifacademica@pdfa

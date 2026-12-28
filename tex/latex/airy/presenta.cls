@@ -14,7 +14,7 @@
 %%   \standout{Text}               a slide with one big sentence
 %%   \references                   bibliography slide, only if something is cited
 \NeedsTeXFormat{LaTeX2e}[2022-11-01]
-\ProvidesClass{presenta}[2026/12/16 v0.9.0 Airy class for slides]
+\ProvidesClass{presenta}[2026/12/28 v0.9.0 Airy class for slides]
 
 \def\presenta@banners{}
 \DeclareKeys{
